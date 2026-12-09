@@ -1,0 +1,61 @@
+:root {
+  --ink: #1d2433; --muted: #5b6477; --line: #dfe3ea; --bg: #f5f6f8; --card: #fff;
+  --accent: #2456d6; --accent-ink: #fff; --ok: #1f7a4d; --err: #b3261e; --info: #2456d6;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "DejaVu Sans", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5; }
+header.top { display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 28px; background: var(--card); border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; color: var(--ink); text-decoration: none; font-size: 18px; }
+.brand .lock { color: var(--accent); letter-spacing: -3px; margin-right: 6px; }
+nav { display: flex; gap: 18px; align-items: center; }
+nav a, button.link { color: var(--accent); text-decoration: none; background: none; border: 0;
+  font: inherit; cursor: pointer; padding: 0; }
+form.inline { display: inline; }
+main { max-width: 880px; margin: 32px auto; padding: 0 20px; }
+footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 28px 32px; margin-bottom: 20px; }
+.card.narrow { max-width: 440px; margin-left: auto; margin-right: auto; }
+h1 { font-size: 24px; margin: 0 0 12px; } h2 { font-size: 18px; margin: 0 0 8px; }
+label { display: block; font-weight: 600; font-size: 14px; margin: 14px 0; }
+input { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; font: inherit;
+  border: 1px solid #c5cbd6; border-radius: 6px; }
+input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+input.otp { font-family: "DejaVu Sans Mono", monospace; font-size: 26px; letter-spacing: 10px;
+  text-align: center; }
+.btn { display: inline-block; background: var(--accent); color: var(--accent-ink); border: 0;
+  border-radius: 6px; padding: 10px 20px; font: inherit; font-weight: 600; cursor: pointer;
+  text-decoration: none; margin-top: 4px; }
+.btn.secondary { background: #e8eefc; color: var(--accent); }
+.btn.danger { background: #fbeaea; color: var(--err); }
+.hint { color: var(--muted); font-size: 13px; }
+.flash { padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; font-size: 14px; }
+.flash.error { background: #fbeaea; color: var(--err); }
+.flash.info { background: #e8eefc; color: var(--info); }
+.flash.success { background: #e5f4ec; color: var(--ok); }
+.stepper { display: flex; gap: 8px; margin-bottom: 14px; font-size: 13px; }
+.stepper span { padding: 3px 10px; border-radius: 99px; background: #eef0f4; color: var(--muted); }
+.stepper .on { background: var(--accent); color: #fff; }
+.stepper .done { background: #e5f4ec; color: var(--ok); }
+.steps li { margin-bottom: 8px; }
+.setup { display: grid; grid-template-columns: 240px 1fr; gap: 28px; align-items: start; }
+.qr svg { width: 240px; height: 240px; border: 1px solid var(--line); border-radius: 8px; }
+code.secret { display: block; font-size: 15px; background: #f0f2f6; padding: 8px 10px;
+  border-radius: 6px; margin: 6px 0; word-break: break-all; }
+ul.codes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 24px; list-style: none;
+  padding: 16px; background: #f7f8fa; border: 1px dashed #c5cbd6; border-radius: 8px; }
+ul.codes code { font-size: 17px; letter-spacing: 1px; }
+.status { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.status > div { background: #f7f8fa; border-radius: 8px; padding: 12px 14px; }
+.status .k { display: block; color: var(--muted); font-size: 12px; }
+.status .v { font-weight: 600; } .status .v.ok { color: var(--ok); }
+table.events { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.events th, table.events td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.tag { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; padding: 1px 6px; border-radius: 4px; background: #eef0f4; }
+.tag.login_ok, .tag.totp_enabled, .tag.password_ok { background: #e5f4ec; color: var(--ok); }
+.tag.second_factor_fail, .tag.password_fail { background: #fbeaea; color: var(--err); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+details { margin-top: 18px; } summary { cursor: pointer; color: var(--accent); font-size: 14px; }
+@media (max-width: 640px) { .setup, .grid2, .status { grid-template-columns: 1fr; } }

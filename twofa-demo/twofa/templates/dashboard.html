@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Профил{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Добре дошли, {{ user.username }}</h1>
+  <div class="status">
+    <div><span class="k">Ниво на автентикация</span><span class="v ok">Парола + TOTP (2FA)</span></div>
+    <div><span class="k">Неизползвани резервни кодове</span><span class="v">{{ codes_left }} от 10</span></div>
+    <div><span class="k">Последен вход</span><span class="v">{{ user.last_login_at | default(0) | int | datetimeformat }}</span></div>
+  </div>
+</section>
+<section class="card">
+  <h2>Последни събития</h2>
+  <table class="events">
+    <tr><th>Време (UTC)</th><th>Събитие</th><th>IP</th><th>Детайл</th></tr>
+    {% for e in events %}
+    <tr><td>{{ e.ts | datetimeformat }}</td><td><span class="tag {{ e.event }}">{{ e.event }}</span></td><td>{{ e.ip }}</td><td>{{ e.detail }}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+<section class="card grid2">
+  <form method="post" action="{{ url_for('regenerate_codes') }}">
+    <h2>Нови резервни кодове</h2>
+    <p class="hint">Старите кодове стават невалидни.</p>
+    <input type="hidden" name="csrf" value="{{ csrf_token }}">
+    <label>TOTP код<input class="otp" name="code" inputmode="numeric" maxlength="6" placeholder="••••••" required></label>
+    <button class="btn secondary">Генерирай</button>
+  </form>
+  <form method="post" action="{{ url_for('reset_2fa') }}">
+    <h2>Смяна на устройството</h2>
+    <p class="hint">Изисква паролата и текущ код.</p>
+    <input type="hidden" name="csrf" value="{{ csrf_token }}">
+    <label>Парола<input type="password" name="password" required autocomplete="current-password"></label>
+    <label>TOTP код<input class="otp" name="code" inputmode="numeric" maxlength="6" placeholder="••••••" required></label>
+    <button class="btn danger">Нов ключ</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Активиране на 2FA{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Активиране на двуфакторна автентификация</h1>
+  <div class="setup">
+    <div class="qr">{{ qr_svg }}</div>
+    <div>
+      <ol class="steps">
+        <li>Инсталирайте приложение-автентикатор (Google Authenticator, Microsoft Authenticator, Aegis, FreeOTP).</li>
+        <li>Сканирайте QR кода или въведете ръчно ключа:
+          <code class="secret">{{ secret }}</code>
+          <span class="hint">Тип: базиран на време · SHA1 · 6 цифри · 30 s</span></li>
+        <li>Въведете показания 6-цифрен код, за да потвърдите, че часовниците са синхронизирани.</li>
+      </ol>
+      <form method="post">
+        <input type="hidden" name="csrf" value="{{ csrf_token }}">
+        <label>Код от приложението
+          <input class="otp" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="••••••" autofocus required>
+        </label>
+        <button class="btn">Активирай</button>
+      </form>
+      <p class="hint">Ключът се пази криптиран (Fernet, AES-128-CBC + HMAC-SHA256). <a href="{{ url_for('setup_2fa', new=1) }}">Генерирай нов ключ</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

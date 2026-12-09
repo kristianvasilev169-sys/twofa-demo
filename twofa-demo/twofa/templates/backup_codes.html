@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Резервни кодове{% endblock %}
+{% block content %}
+<section class="card">
+  {% if first_time %}<div class="flash success">Двуфакторната автентификация е активирана.</div>{% endif %}
+  <h1>Резервни кодове</h1>
+  <p>Запишете тези 10 кода на сигурно място. Всеки код може да се използва <b>само веднъж</b>, ако загубите телефона си.
+     Показват се само сега — в базата се пазят единствено техните HMAC-SHA256 отпечатъци.</p>
+  <ul class="codes">{% for c in codes %}<li><code>{{ c }}</code></li>{% endfor %}</ul>
+  <p><a class="btn" href="{{ url_for('dashboard') }}">Записах ги — продължи</a></p>
+</section>
+{% endblock %}

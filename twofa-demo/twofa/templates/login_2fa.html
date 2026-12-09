@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Втори фактор{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <div class="stepper"><span class="done">1 Парола ✓</span><span class="on">2 Код</span></div>
+  <h1>Потвърдете входа</h1>
+  <p>Здравейте, <b>{{ user.username }}</b>. Отворете приложението-автентикатор и въведете 6-цифрения код за „{{ issuer }}“.</p>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token }}">
+    <input type="hidden" name="method" value="totp">
+    <label>Код за потвърждение
+      <input class="otp" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="••••••" {% if method != 'backup' %}autofocus{% endif %} required>
+    </label>
+    <button class="btn">Потвърди</button>
+  </form>
+  <details {% if method == 'backup' %}open{% endif %}>
+    <summary>Нямате достъп до телефона? Използвайте резервен код</summary>
+    <form method="post">
+      <input type="hidden" name="csrf" value="{{ csrf_token }}">
+      <input type="hidden" name="method" value="backup">
+      <label>Резервен код<input name="code" placeholder="XXXXX-XXXXX" maxlength="11" autocomplete="off" required></label>
+      <button class="btn secondary">Вход с резервен код</button>
+    </form>
+  </details>
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Начало{% endblock %}
+{% block content %}
+<section class="card hero">
+  <h1>Вход с два фактора</h1>
+  <p>Демонстрационно приложение: след паролата се изисква 6-цифрен код от приложение-автентикатор
+     (Google Authenticator, Microsoft Authenticator, Aegis, FreeOTP и др.).</p>
+  <ol class="steps">
+    <li><b>Парола</b> — нещо, което знаете. Пази се като scrypt хеш със сол.</li>
+    <li><b>TOTP код</b> — нещо, което притежавате. HMAC-SHA1 от споделен ключ и текущото време, нов на всеки 30 s.</li>
+  </ol>
+  <p><a class="btn" href="{{ url_for('register') }}">Регистрация</a>
+     <a class="btn secondary" href="{{ url_for('login') }}">Вход</a></p>
+</section>
+{% endblock %}
