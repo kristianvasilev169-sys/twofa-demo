@@ -41,7 +41,7 @@ input.otp { font-family: "DejaVu Sans Mono", monospace; font-size: 26px; letter-
 .stepper .done { background: #e5f4ec; color: var(--ok); }
 .steps li { margin-bottom: 8px; }
 .setup { display: grid; grid-template-columns: 240px 1fr; gap: 28px; align-items: start; }
-.qr svg { width: 240px; height: 240px; border: 1px solid var(--line); border-radius: 8px; }
+.qr svg { width: 240px; height: 240px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
 code.secret { display: block; font-size: 15px; background: #f0f2f6; padding: 8px 10px;
   border-radius: 6px; margin: 6px 0; word-break: break-all; }
 ul.codes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 24px; list-style: none;

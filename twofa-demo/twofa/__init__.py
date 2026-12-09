@@ -19,7 +19,10 @@ from flask import (Flask, abort, flash, g, redirect, render_template, request,
                    session, url_for)
 from markupsafe import Markup
 
-from . import qr, totp
+import qrcode
+from qrcode.image.svg import SvgPathFillImage
+
+from . import totp
 from .db import close_db, get_db, init_db, log_event
 from .security import (SecretBox, csrf_valid, generate_backup_codes, hash_backup_code,
                        hash_password, needs_rehash, new_csrf_token, verify_password)
@@ -51,6 +54,16 @@ class SlidingWindowLimiter:
             return False
         q.append(now)
         return True
+
+
+def qr_svg(text: str) -> str:
+    """QR код като SVG чрез библиотеката qrcode (python-qrcode, >= 7.4).
+    Генерира се локално — тайният ключ не се изпраща към външна услуга."""
+    qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M,
+                       border=4, image_factory=SvgPathFillImage)
+    qr.add_data(text)
+    qr.make(fit=True)                      # най-малката версия, в която се побира
+    return qr.make_image().to_string(encoding="unicode")
 
 
 def _load_or_create(path: Path, factory) -> bytes:
@@ -332,7 +345,7 @@ def create_app(test_config: dict | None = None) -> Flask:
         uri = totp.provisioning_uri(key, user["username"], ISSUER)
         secret_b32 = totp.b32encode(key)
         grouped = " ".join(secret_b32[i:i + 4] for i in range(0, len(secret_b32), 4))
-        return render_template("setup_2fa.html", user=user, qr_svg=Markup(qr.svg_for(uri)),
+        return render_template("setup_2fa.html", user=user, qr_svg=Markup(qr_svg(uri)),
                                secret=grouped, uri=uri)
 
     @app.get("/dashboard")

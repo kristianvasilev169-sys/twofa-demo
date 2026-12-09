@@ -4,7 +4,7 @@
 
 ## Какво прави
 * Регистрация и вход с парола (scrypt, N=2^17, r=8, p=1, 128-битова сол).
-* Задължително активиране на TOTP: QR код (`otpauth://` URI) за Google Authenticator, Microsoft Authenticator, Aegis, FreeOTP и др.
+* Задължително активиране на TOTP: QR код (библиотека qrcode, генерира се локално) (`otpauth://` URI) за Google Authenticator, Microsoft Authenticator, Aegis, FreeOTP и др.
 * Собствена реализация на HOTP (RFC 4226) и TOTP (RFC 6238), проверена с официалните тестови вектори.
 * TOTP ключовете се пазят криптирани (Fernet: AES-128-CBC + HMAC-SHA256).
 * 10 еднократни резервни кода (пазят се като HMAC-SHA256).
@@ -36,10 +36,9 @@ flask --app twofa unlock-user ivan.petrov
 
 ## Структура
 ```
-twofa/__init__.py   маршрути, сесии, ограничения
+twofa/__init__.py   маршрути, сесии, ограничения; QR код чрез библиотеката qrcode
 twofa/totp.py       HOTP/TOTP, Base32, otpauth URI
 twofa/security.py   scrypt, Fernet, резервни кодове, CSRF
-twofa/qr.py         QR код → SVG (по алгоритъма на Project Nayuki, MIT)
 twofa/db.py         SQLite схема
-tests/              38 теста (RFC вектори + интеграционни)
+tests/              39 теста (RFC вектори + интеграционни)
 ```

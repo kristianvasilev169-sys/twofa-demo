@@ -207,3 +207,14 @@ def test_idle_timeout(env):
     assert client.get("/dashboard").status_code == 200
     clock.t += 61 * 60
     assert client.get("/dashboard").status_code == 302
+
+
+def test_qr_code_rendered(env):
+    """Страницата за активиране съдържа QR кода като вграден SVG (библиотека qrcode)."""
+    app, client, clock = env
+    client.post("/register", data={"csrf": csrf(client, "/register"), "username": "maria",
+                                   "password": "dalga parola 123", "confirm": "dalga parola 123"})
+    html = client.get("/setup-2fa").get_data(as_text=True)
+    svg = re.search(r'<div class="qr">(.*?)</div>', html, re.S).group(1)
+    assert svg.lstrip().startswith("<svg") and "<path" in svg and "</svg>" in svg
+    assert "style=" not in svg          # без inline стилове — съвместимо с CSP
